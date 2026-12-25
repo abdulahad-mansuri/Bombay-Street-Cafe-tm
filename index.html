@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Of Mumbai — Bombay Street Cafe | Prahlad Nagar, Ahmedabad</title>
+  <meta
+    name="description"
+    content="Taste Of Mumbai — Bombay Street Cafe at Safal Pegasus, Prahlad Nagar, Ahmedabad. 100% Pure Veg Mumbai street food with Jain options: Mithibai Vada Pav, Butter Khada Pav Bhaji, Coal-Sigri Jini Dosa, Tawa Pulao & Jumbo Sandwiches."
+  />
+  <meta name="theme-color" content="#C8431F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="announce-bar" role="region" aria-label="Cafe announcement">
+    <div class="announce-track">
+      <span><strong class="veg-dot-inline" aria-hidden="true"></strong> 100% Pure Vegetarian</span>
+      <span class="sep">◆</span>
+      <span>Dedicated <strong>Jain Options</strong> Available</span>
+      <span class="sep">◆</span>
+      <span>Live <strong>Coal-Sigri Dosa</strong> Counter • 100+ Varieties</span>
+      <span class="sep">◆</span>
+      <span>Safal Pegasus, Prahlad Nagar • Open Daily <strong>11:30 AM – 9:00 PM</strong></span>
+      <span class="sep">◆</span>
+      <span>Direct Order &amp; Party Enquiries: <strong>+91 79 4030 7799</strong></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Taste Of Mumbai - Bombay Street Cafe Home">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="40" height="40" rx="10" fill="#1C1510"/>
+            <rect x="5.5" y="5.5" width="33" height="33" rx="7" stroke="#D99324" stroke-width="1.2"/>
+            <path d="M12 28C12 20.5 16.5 15 22 15C27.5 15 32 20.5 32 28" stroke="#FBF6EE" stroke-width="1.5"/>
+            <path d="M18 28C18 23.5 19.8 20.5 22 20.5C24.2 20.5 26 23.5 26 28" fill="#C8431F"/>
+            <circle cx="22" cy="11.5" r="2" fill="#D99324"/>
+            <line x1="10" y1="28.5" x2="34" y2="28.5" stroke="#D99324" stroke-width="1.4"/>
+            <text x="22" y="35.5" text-anchor="middle" fill="#FBF6EE" font-family="sans-serif" font-size="6.2" font-weight="800" letter-spacing="1.2">BOMBAY</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Taste Of Mumbai</span>
+          <span class="brand-sub">Bombay Street Cafe • Prahlad Nagar</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#pillars">Specialties</a>
+        <a href="#gallery">Street Vibe</a>
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <a href="#visit">Visit Us</a>
+        <a href="#reviews">Reviews</a>
+        <button class="nav-mobile-qr" id="mobileQrBtn" type="button">Digital QR Menu</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="pure-veg-pill" title="100% Pure Vegetarian Kitchen">
+          <span class="veg-symbol" aria-hidden="true"><span></span></span>
+          Pure Veg
+        </span>
+        <button class="btn btn-outline btn-sm header-qr-btn" id="openQrBtn" type="button">QR Menu</button>
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Open order bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+        <button class="mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            Safal Pegasus, Prahlad Nagar • Open 11:30 AM – 9:00 PM
+          </div>
+          <h1>
+            Mumbai’s Street Soul, Served <em>Hot &amp; Buttery</em> in Ahmedabad.
+          </h1>
+          <p class="hero-lead">
+            From iconic <strong>Mithibai Vada Pav</strong> and sizzling <strong>Khada Pav Bhaji</strong>
+            to live coal-sigri <strong>Cheese Jini Dosa</strong> — crafted 100% Pure Veg with dedicated
+            <strong>Jain preparations</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Explore Full Menu <span aria-hidden="true">↓</span></a>
+            <a href="tel:+917940307799" class="btn btn-secondary">
+              Call +91 79 4030 7799
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>4.1 ★</strong>
+              <span>1,000+ Google Ratings</span>
+            </div>
+            <div class="metric">
+              <strong>100+</strong>
+              <span>Coal-Sigri Dosas</span>
+            </div>
+            <div class="metric">
+              <strong>₹350</strong>
+              <span>Avg. Cost for Two</span>
+            </div>
+            <div class="metric">
+              <strong>Jain ✓</strong>
+              <span>Dedicated Options</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="assets/hero-mumbai-feast.jpg"
+              alt="Steaming Bombay butter pav bhaji, Mithibai vada pav with fried green chilies, and crispy cheese jini dosa rolls"
+              class="hero-img"
+            />
+            <div class="hero-badge-top">
+              <span class="stamp-icon">★</span>
+              <div>
+                <strong>Prahlad Nagar Favourite</strong>
+                <small>Authentic Bombay Flavours</small>
+              </div>
+            </div>
+            <div class="hero-float-order">
+              <div>
+                <span class="float-label">Most Ordered Together</span>
+                <strong>Butter Pav Bhaji + Mithibai Vada Pav</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" id="heroQuickComboBtn" type="button">+ Add ₹299</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art Deco Divider -->
+    <div class="deco-divider" aria-hidden="true">
+      <div class="deco-line"></div>
+      <span class="deco-diamond">◆</span>
+      <span class="deco-text">CHOWPATTY • DADAR • MITHIBAI • NOW IN AHMEDABAD</span>
+      <span class="deco-diamond">◆</span>
+      <div class="deco-line"></div>
+    </div>
+
+    <!-- 4 Specialty Pillars -->
+    <section class="pillars-section" id="pillars">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-tag">Signature Craft</span>
+          <h2>Four reasons Ahmedabad lines up at our counter</h2>
+          <p>Authentic recipes straight from Mumbai’s legendary college streets, night chowpatties, and bustling tawa stalls.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <div class="pillar-icon" aria-hidden="true">🌶️</div>
+            <h3>Mithibai Vada Pav</h3>
+            <p>Golden crispy batata vada in butter-toasted ladi pav dusted with fiery dry garlic chutney &amp; blistered green chili.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <div class="pillar-icon" aria-hidden="true">🔥</div>
+            <h3>Coal-Sigri Fancy Dosas</h3>
+            <p>Smoky live-fire dosas inspired by Ghatkopar Khau Galli — from Butter Cheese Jini to Khakhra, Manchurian &amp; Maggi Dosa.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <div class="pillar-icon" aria-hidden="true">🧈</div>
+            <h3>Bombay Butter Pav Bhaji</h3>
+            <p>Slow-mashed classic &amp; chunky Khada bhaji finished with generous melting butter, toasted pav, lime &amp; spiced onion.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">04</span>
+            <div class="pillar-icon" aria-hidden="true">🌿</div>
+            <h3>Pure Veg &amp; Jain Friendly</h3>
+            <p>100% vegetarian kitchen offering dedicated Jain Mithibai Vada Pav, Jain Cheese Schezwan &amp; custom Jain sandwiches and dosas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Street Food Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="section-tag light">Straight Off The Tawa</span>
+            <h2>Smoky, buttery, unforgettable.</h2>
+          </div>
+          <p>Every plate is tossed fresh on heavy iron tawas and sizzling coal sigris when you order — no shortcuts, pure Bombay masala soul.</p>
+        </div>
+
+        <div class="bento-grid">
+          <figure class="bento-card bento-large">
+            <img src="assets/pav-bhaji.jpg" alt="Bombay Butter Khada Pav Bhaji with melting butter and toasted pav" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">Signature Dish</span>
+              <strong>Bombay Butter Khada Pav Bhaji</strong>
+            </figcaption>
+          </figure>
+          <figure class="bento-card">
+            <img src="assets/vada-pav.jpg" alt="Authentic Mithibai Vada Pav dusted with red garlic chutney" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">Street Classic</span>
+              <strong>Mithibai Vada Pav</strong>
+            </figcaption>
+          </figure>
+          <figure class="bento-card">
+            <img src="assets/jini-dosa.jpg" alt="Cheese Jini Dosa swirls served with chutney and sambar" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">Coal-Sigri Special</span>
+              <strong>Butter &amp; Cheese Jini Dosa</strong>
+            </figcaption>
+          </figure>
+          <figure class="bento-card">
+            <img src="assets/tawa-pulao.jpg" alt="Butter Paneer Tawa Pulao with fresh coriander and raita" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">Tawa Rice</span>
+              <strong>Butter Paneer Tawa Pulao</strong>
+            </figcaption>
+          </figure>
+          <figure class="bento-card bento-wide">
+            <img src="assets/frankie-sandwich.jpg" alt="Bombay Jumbo grilled sandwich, Paneer Chilli Frankie, and Cheese Masala Fries" loading="lazy" />
+            <figcaption>
+              <span class="cap-tag">Evening Cravings</span>
+              <strong>Jumbo Sandwiches, Frankies &amp; Masala Fries</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Digital Menu -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-tag">Digital Menu &amp; Direct Order</span>
+          <h2>Build your Bombay street feast</h2>
+          <p>Filter by category, toggle <strong>Jain-Friendly</strong> options, and send your itemized order straight to the cafe desk.</p>
+        </div>
+
+        <!-- Menu Controls -->
+        <div class="menu-controls">
+          <div class="search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="menuSearch"
+              placeholder="Search vada pav, jini dosa, khada bhaji, jain..."
+              aria-label="Search menu items"
+            />
+          </div>
+
+          <div class="filter-pills">
+            <button class="filter-toggle" id="jainFilterBtn" type="button" aria-pressed="false">
+              <span class="toggle-dot"></span> Jain-Friendly Only
+            </button>
+            <button class="filter-toggle" id="bestsellerFilterBtn" type="button" aria-pressed="false">
+              ★ Bestsellers
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+
+        <!-- Menu Count Indicator -->
+        <div class="menu-status-row">
+          <span id="menuResultCount">Showing all items</span>
+          <span class="price-note">Demo prices based on online listings — taxes &amp; packaging confirmed at counter</span>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Value Combos Section -->
+    <section class="combos-section" id="combos">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-tag">Pocket-Friendly Feasts</span>
+          <h2>Curated Chowpatty Combos</h2>
+          <p>Perfect for quick office lunches, evening snack runs, and weekend gang hangouts near Safal Pegasus.</p>
+        </div>
+
+        <div class="combos-grid" id="combosGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visit Us & Group / Table Booking -->
+    <section class="visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <span class="section-tag">Find Us in Prahlad Nagar</span>
+          <h2>Drop by for hot Pav Bhaji or plan a group snack table.</h2>
+          <p class="visit-desc">
+            Conveniently located opposite Kiran Motors on 100 Feet Anand Nagar Road. Walk in for piping-hot dine-in plates or quick takeaway packets.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong>Address</strong>
+                <p>Shop 13, Safal Pegasus, 100 Feet Anand Nagar Road, Opposite Kiran Motors, Prahlad Nagar, Satellite, Ahmedabad, Gujarat 380015</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Taste+Of+Mumbai+Bombay+Street+Cafe+Safal+Pegasus+Prahlad+Nagar+Ahmedabad"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-link"
+                >
+                  Open Directions in Google Maps →
+                </a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">🕒</span>
+              <div>
+                <strong>Opening Hours</strong>
+                <p>Open Daily: <span class="mono">11:30 AM – 9:00 PM</span></p>
+                <small>Evening delivery &amp; takeaway hours may vary on weekends</small>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">📞</span>
+              <div>
+                <strong>Direct Phone Numbers</strong>
+                <p class="phone-links">
+                  <a href="tel:+917940307799" class="mono">+91 79 4030 7799</a>
+                  <span>•</span>
+                  <a href="tel:+917930641639" class="mono">+91 79 3064 1639</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h3>Reserve a Table or Bulk Snack Order</h3>
+          <p>Hosting an office chai-snack break or evening family catch-up? Send your request and get a ready-to-share message.</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-row-2">
+              <label>
+                <span>Your Name *</span>
+                <input type="text" id="bookName" required placeholder="e.g. Rohan Patel" />
+              </label>
+              <label>
+                <span>Mobile Number *</span>
+                <input type="tel" id="bookPhone" required placeholder="10-digit mobile" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>
+                <span>Guests / Plates</span>
+                <select id="bookGuests">
+                  <option value="2–3 Guests">2–3 Guests</option>
+                  <option value="4–6 Guests" selected>4–6 Guests</option>
+                  <option value="7–10 Guests">7–10 Guests</option>
+                  <option value="Office / Party Bulk Order (15+)">Office / Party Bulk (15+)</option>
+                </select>
+              </label>
+              <label>
+                <span>Preferred Time</span>
+                <input type="text" id="bookTime" placeholder="e.g. Today, 7:30 PM" />
+              </label>
+            </div>
+            <label>
+              <span>Food Preference / Notes</span>
+              <textarea id="bookNotes" rows="3" placeholder="e.g. Need 4 Jain Vada Pav, 2 Butter Pav Bhaji, extra crispy Jini Dosa..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Generate Booking Request →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="section-tag">Word On The Street</span>
+          <h2>Loved by Ahmedabad’s Mumbai-food fans</h2>
+          <p>Real reasons diners rate Taste Of Mumbai ~4.1★ across 1,000+ reviews.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“The Mithibai Vada Pav tastes genuinely like Vile Parle! Crispy vada, fiery dry garlic chutney, and super soft buttered pav.”</p>
+            <footer>
+              <strong>Karan Shah</strong>
+              <span>Prahlad Nagar • Regular Diner</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“So grateful for their dedicated Jain menu! The Jain Cheese Schezwan Vada Pav and custom Jain sandwiches never compromise on flavour.”</p>
+            <footer>
+              <strong>Meera Jain</strong>
+              <span>Satellite • Family Takeaway</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+            <p>“Coal-sigri Butter Cheese Jini Dosa and Khada Pav Bhaji are unbeatable evening cravings. Generous butter, fast service, pocket-friendly.”</p>
+            <footer>
+              <strong>Harshil Desai</strong>
+              <span>Anand Nagar • Office Group</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Taste Of Mumbai</h3>
+        <span class="footer-sub">Bombay Street Cafe • Est. Prahlad Nagar</span>
+        <p>100% Pure Vegetarian Mumbai street food, live coal-sigri dosas, butter pav bhaji &amp; Jain specials at Safal Pegasus, Ahmedabad.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#pillars">Specialties</a></li>
+          <li><a href="#menu">Full Digital Menu</a></li>
+          <li><a href="#combos">Value Combos</a></li>
+          <li><a href="#visit">Visit &amp; Directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Hours</h4>
+        <ul>
+          <li>Shop 13, Safal Pegasus, Prahlad Nagar</li>
+          <li>Ahmedabad, Gujarat 380015</li>
+          <li><a href="tel:+917940307799">+91 79 4030 7799</a></li>
+          <li>Daily: 11:30 AM – 9:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Taste Of Mumbai — Bombay Street Cafe. Demo showcase website.</span>
+      <span>Built for zero-commission direct ordering &amp; table QR scanning.</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Checkout Bar -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <div>
+      <strong id="mobileBarCount">0 items</strong>
+      <span id="mobileBarTotal">₹0</span>
+    </div>
+    <button class="btn btn-primary btn-sm" id="mobileBarOpenBtn" type="button">View Bag →</button>
+  </div>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Bag" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3>Your Order Bag</h3>
+        <span class="drawer-sub">100% Pure Veg • Direct Cafe Ticket</span>
+      </div>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Order Mode Selector -->
+      <div class="mode-switch" role="group" aria-label="Order mode">
+        <button class="mode-btn active" data-mode="Takeaway" type="button">Takeaway</button>
+        <button class="mode-btn" data-mode="Dine-In" type="button">Dine-In (QR)</button>
+        <button class="mode-btn" data-mode="Delivery" type="button">Delivery</button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="cart-empty" id="cartEmpty">
+        <span class="empty-emoji" aria-hidden="true">🍛</span>
+        <strong>Your plate is empty!</strong>
+        <p>Add sizzling Pav Bhaji, Mithibai Vada Pav, or a Cheese Jini Dosa to begin.</p>
+        <button class="btn btn-secondary btn-sm" id="browseFromCartBtn" type="button">Browse Menu</button>
+      </div>
+
+      <!-- Items List -->
+      <ul class="cart-items" id="cartItemsList"></ul>
+
+      <!-- Order Options & Customer Details -->
+      <div class="cart-checkout-form" id="cartCheckoutSection" hidden>
+        <label class="jain-order-check">
+          <input type="checkbox" id="wholeOrderJain" />
+          <span><strong>Make entire order Jain</strong> (where available — no onion/garlic/potato)</span>
+        </label>
+
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span class="mono" id="cartSubtotal">₹0</span>
+          </div>
+          <div class="summary-line savings">
+            <span>Est. direct-order savings (~15% vs apps)</span>
+            <span class="mono" id="cartSavings">−₹0</span>
+          </div>
+          <div class="summary-line total">
+            <strong>Estimated Total</strong>
+            <strong class="mono" id="cartTotal">₹0</strong>
+          </div>
+        </div>
+
+        <div class="checkout-fields">
+          <input type="text" id="custName" placeholder="Your name *" required />
+          <input type="tel" id="custPhone" placeholder="Mobile number *" required />
+          <input type="text" id="custLocation" placeholder="Table no. / Pickup time / Delivery address" />
+          <textarea id="custNotes" rows="2" placeholder="Spice level, extra pav, chutney notes..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot" id="cartFooter" hidden>
+      <button class="btn btn-whatsapp btn-full" id="placeOrderBtn" type="button">
+        Create WhatsApp Order Ticket →
+      </button>
+      <button class="btn-link-clear" id="clearCartBtn" type="button">Clear bag</button>
+    </div>
+  </aside>
+
+  <!-- Copyable Order Receipt / Ticket Modal -->
+  <div class="modal-backdrop" id="ticketModal" hidden role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="ticketTitle">Order Ticket Ready</h3>
+        <button class="icon-close" id="closeTicketBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-desc" id="ticketHint">
+        Copy this formatted ticket or launch WhatsApp. Replace the demo number in <code>app.js</code> with the cafe's WhatsApp Business mobile number when going live.
+      </p>
+      <pre class="ticket-preview" id="ticketPreview"></pre>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="copyTicketBtn" type="button">Copy Ticket</button>
+        <a class="btn btn-whatsapp" id="waLaunchLink" href="#" target="_blank" rel="noopener">Open WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital QR Menu Modal -->
+  <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card qr-card">
+      <div class="modal-head">
+        <h3 id="qrTitle">Digital Table QR Menu</h3>
+        <button class="icon-close" id="closeQrBtn" type="button" aria-label="Close QR modal">✕</button>
+      </div>
+      <p class="modal-desc">Scan from any table at <strong>Taste Of Mumbai — Bombay Street Cafe</strong> to open the live pure-veg &amp; Jain menu.</p>
+      <div class="qr-box">
+        <img
+          id="qrImage"
+          src=""
+          alt="QR code to open Taste Of Mumbai digital menu"
+          width="210"
+          height="210"
+        />
+        <span class="qr-brand-label">TASTE OF MUMBAI • PURE VEG</span>
+      </div>
+      <p class="qr-url mono" id="qrUrlText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="printQrBtn" type="button">Print Table Tent</button>
+        <button class="btn btn-primary" id="doneQrBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
