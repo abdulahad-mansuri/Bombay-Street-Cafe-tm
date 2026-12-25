@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Visit &amp; Book | Taste Of Mumbai — Bombay Street Cafe</title>
+  <meta
+    name="description"
+    content="Visit Taste Of Mumbai — Bombay Street Cafe at Shop 13, Safal Pegasus, Prahlad Nagar, Ahmedabad. Call +91 79 4030 7799 or send a table & bulk snack request."
+  />
+  <meta name="theme-color" content="#C8431F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="visit">
+  <div id="siteHeaderMount"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Visit &amp; Book</span></div>
+        <h1>Find Us in Prahlad Nagar</h1>
+        <p>Opposite Kiran Motors, 100 Feet Anand Nagar Road — drop by or plan a group snack order.</p>
+      </div>
+      <span class="page-hero-badge">Open Daily 11:30 AM – 9 PM</span>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container visit-grid">
+      <div class="info-cards">
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📍</span>
+          <div>
+            <strong>Address</strong>
+            <p>Shop 13, Safal Pegasus, 100 Feet Anand Nagar Road, Opposite Kiran Motors, Prahlad Nagar, Satellite, Ahmedabad, Gujarat 380015</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Taste+Of+Mumbai+Bombay+Street+Cafe+Safal+Pegasus+Prahlad+Nagar+Ahmedabad"
+              target="_blank"
+              rel="noopener"
+              class="text-link"
+            >Open in Google Maps →</a>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">🕒</span>
+          <div>
+            <strong>Opening Hours</strong>
+            <p>Daily: <span class="mono">11:30 AM – 9:00 PM</span></p>
+            <small>Delivery &amp; weekend timings may extend slightly</small>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📞</span>
+          <div>
+            <strong>Phone Numbers</strong>
+            <p class="phone-links">
+              <a href="tel:+917940307799" class="mono">+91 79 4030 7799</a>
+              <span>•</span>
+              <a href="tel:+917930641639" class="mono">+91 79 3064 1639</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-icon" aria-hidden="true">📱</span>
+          <div>
+            <strong>Table QR Menu</strong>
+            <p>Need a printable QR code for cafe tables or takeaway flyers?</p>
+            <button class="btn btn-outline btn-sm" id="visitQrBtn" type="button" style="margin-top:0.55rem;">Open Printable QR →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <h2>Table or Bulk Snack Enquiry</h2>
+        <p>Hosting an office snack break or family evening? Get an instant copyable WhatsApp booking request.</p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-row-2">
+            <label>
+              <span>Your Name *</span>
+              <input type="text" id="bookName" required placeholder="e.g. Rohan Patel" />
+            </label>
+            <label>
+              <span>Mobile Number *</span>
+              <input type="tel" id="bookPhone" required placeholder="10-digit mobile" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label>
+              <span>Guests / Plates</span>
+              <select id="bookGuests">
+                <option value="2–3 Guests">2–3 Guests</option>
+                <option value="4–6 Guests" selected>4–6 Guests</option>
+                <option value="7–10 Guests">7–10 Guests</option>
+                <option value="Office / Party Bulk (15+)">Office / Party Bulk (15+)</option>
+              </select>
+            </label>
+            <label>
+              <span>Preferred Time</span>
+              <input type="text" id="bookTime" placeholder="e.g. Today, 7:30 PM" />
+            </label>
+          </div>
+          <label>
+            <span>Food Preference / Notes</span>
+            <textarea id="bookNotes" rows="3" placeholder="e.g. 4 Jain Vada Pav, 2 Butter Pav Bhaji, extra crispy Jini Dosa..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Generate Booking Request →</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <script src="app.js"></script>
+</body>
+</html>

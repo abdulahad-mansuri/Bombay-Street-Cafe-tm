@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Menu | Taste Of Mumbai — Bombay Street Cafe</title>
+  <meta
+    name="description"
+    content="Browse the full 100% Pure Veg & Jain menu: Mithibai Vada Pav, Butter Khada Pav Bhaji, Coal-Sigri Jini Dosa, Tawa Pulao, Frankies & Jumbo Sandwiches."
+  />
+  <meta name="theme-color" content="#C8431F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="menu">
+  <div id="siteHeaderMount"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Digital Menu</span></div>
+        <h1>Pure Veg &amp; Jain Menu</h1>
+        <p>Swipe categories, filter Jain-friendly plates, and build your direct cafe order bag.</p>
+      </div>
+      <span class="page-hero-badge">100% Pure Vegetarian</span>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="menu-toolbar">
+        <div class="menu-controls">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearch" placeholder="Search vada pav, jini dosa, jain..." aria-label="Search menu items" />
+          </div>
+
+          <div class="filter-pills">
+            <button class="filter-toggle" id="jainFilterBtn" type="button" aria-pressed="false">
+              <span class="toggle-dot"></span> Jain Only
+            </button>
+            <button class="filter-toggle" id="bestsellerFilterBtn" type="button" aria-pressed="false">
+              ★ Bestsellers
+            </button>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+      </div>
+
+      <div class="menu-status-row">
+        <span id="menuResultCount">Showing all items</span>
+        <span>Demo prices based on online listings</span>
+      </div>
+
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+  <script src="app.js"></script>
+</body>
+</html>

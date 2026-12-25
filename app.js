@@ -1,16 +1,49 @@
 /* =========================================================
-   Taste Of Mumbai — Bombay Street Cafe
-   Interactive Menu, Jain Filter, Cart Drawer & Ticket Engine
+   Taste Of Mumbai — Bombay Street Cafe (Multi-Page Engine)
+   Shared Header, Mobile Bottom Nav, Persistent Cart, Menu, Combos & Booking
    ========================================================= */
 
 const CAFE_CONFIG = {
   name: "Taste Of Mumbai — Bombay Street Cafe",
   address: "Shop 13, Safal Pegasus, Prahlad Nagar, Ahmedabad",
   phoneDisplay: "+91 79 4030 7799",
-  // Replace with the cafe's verified WhatsApp Business mobile number (with country code, no '+')
+  // Replace with the cafe's verified WhatsApp Business mobile number (country code + number, no '+')
   whatsappNumber: "917940307799",
-  liveMenuUrl: "https://abdulahad-mansuri.github.io/Bombay-Street-Cafe-tm/",
+  liveMenuUrl: "https://abdulahad-mansuri.github.io/Bombay-Street-Cafe-tm/menu.html",
 };
+
+const NAV_ITEMS = [
+  {
+    key: "home",
+    label: "Home",
+    href: "index.html",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>`,
+  },
+  {
+    key: "menu",
+    label: "Menu",
+    href: "menu.html",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+  },
+  {
+    key: "combos",
+    label: "Combos",
+    href: "combos.html",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/></svg>`,
+  },
+  {
+    key: "gallery",
+    label: "Gallery",
+    href: "gallery.html",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>`,
+  },
+  {
+    key: "visit",
+    label: "Visit",
+    href: "visit.html",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  },
+];
 
 const CATEGORIES = [
   "All",
@@ -23,7 +56,6 @@ const CATEGORIES = [
 ];
 
 const MENU_ITEMS = [
-  // Vada Pav
   {
     id: "vp-mithibai",
     name: "Mithibai Vada Pav",
@@ -68,8 +100,6 @@ const MENU_ITEMS = [
     bestseller: true,
     spice: "Mild",
   },
-
-  // Pav Bhaji & Misal
   {
     id: "pb-butter",
     name: "Bombay Butter Pav Bhaji",
@@ -136,8 +166,6 @@ const MENU_ITEMS = [
     bestseller: true,
     spice: "Spicy",
   },
-
-  // Coal-Sigri Dosas
   {
     id: "ds-jini",
     name: "Butter & Cheese Jini Dosa",
@@ -193,8 +221,6 @@ const MENU_ITEMS = [
     bestseller: false,
     spice: "Sweet",
   },
-
-  // Tawa Pulao
   {
     id: "tp-classic",
     name: "Butter Tawa Pulao",
@@ -239,8 +265,6 @@ const MENU_ITEMS = [
     bestseller: false,
     spice: "Medium",
   },
-
-  // Frankies & Snacks
   {
     id: "fr-paneer-chilli",
     name: "Bombay Paneer Chilli Frankie",
@@ -274,8 +298,6 @@ const MENU_ITEMS = [
     bestseller: true,
     spice: "Medium",
   },
-
-  // Sandwiches & Pizzas
   {
     id: "sw-jumbo",
     name: "Bombay Jumbo Grilled Sandwich",
@@ -347,7 +369,8 @@ const HERO_QUICK_COMBO = {
   price: 299,
 };
 
-// State
+const CURRENT_PAGE = document.body.dataset.page || "home";
+
 const state = {
   activeCategory: "All",
   search: "",
@@ -370,11 +393,10 @@ function saveCart() {
   try {
     localStorage.setItem("tom_cart_v1", JSON.stringify(state.cart));
   } catch {
-    // Ignore storage errors in restricted contexts
+    // Ignore storage issues in private/restricted browsers
   }
 }
 
-// Lookup helper for menu items, combos, and hero bundle
 function findCatalogItem(id) {
   const dish = MENU_ITEMS.find((m) => m.id === id);
   if (dish) return { id: dish.id, name: dish.name, price: dish.price };
@@ -384,44 +406,6 @@ function findCatalogItem(id) {
   return null;
 }
 
-// DOM References
-const categoryTabsEl = document.getElementById("categoryTabs");
-const menuGridEl = document.getElementById("menuGrid");
-const menuResultCountEl = document.getElementById("menuResultCount");
-const menuSearchEl = document.getElementById("menuSearch");
-const jainFilterBtn = document.getElementById("jainFilterBtn");
-const bestsellerFilterBtn = document.getElementById("bestsellerFilterBtn");
-const combosGridEl = document.getElementById("combosGrid");
-
-const headerCartCountEl = document.getElementById("headerCartCount");
-const mobileCartBarEl = document.getElementById("mobileCartBar");
-const mobileBarCountEl = document.getElementById("mobileBarCount");
-const mobileBarTotalEl = document.getElementById("mobileBarTotal");
-
-const cartDrawerEl = document.getElementById("cartDrawer");
-const cartBackdropEl = document.getElementById("cartBackdrop");
-const cartEmptyEl = document.getElementById("cartEmpty");
-const cartItemsListEl = document.getElementById("cartItemsList");
-const cartCheckoutSectionEl = document.getElementById("cartCheckoutSection");
-const cartFooterEl = document.getElementById("cartFooter");
-const cartSubtotalEl = document.getElementById("cartSubtotal");
-const cartSavingsEl = document.getElementById("cartSavings");
-const cartTotalEl = document.getElementById("cartTotal");
-
-const ticketModalEl = document.getElementById("ticketModal");
-const ticketPreviewEl = document.getElementById("ticketPreview");
-const waLaunchLinkEl = document.getElementById("waLaunchLink");
-const toastEl = document.getElementById("toast");
-
-let toastTimer;
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
-}
-
-// Escape HTML for safe template rendering
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -430,15 +414,252 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-// Render Category Tabs
+// ---------- Inject Shared Shell (Header, Footer, Mobile Bottom Nav, Drawer, Modals) ----------
+function mountSharedShell() {
+  const desktopNavHtml = NAV_ITEMS.map(
+    (item) => `<a href="${item.href}" class="${item.key === CURRENT_PAGE ? "active" : ""}">${item.label}</a>`
+  ).join("");
+
+  const mobileNavHtml = NAV_ITEMS.map(
+    (item) => `<a href="${item.href}" class="${item.key === CURRENT_PAGE ? "active" : ""}">${item.icon}<span>${item.label}</span></a>`
+  ).join("");
+
+  const headerMount = document.getElementById("siteHeaderMount");
+  if (headerMount) {
+    headerMount.innerHTML = `
+      <div class="announce-bar" role="region" aria-label="Cafe announcement">
+        <strong class="veg-dot-inline" aria-hidden="true"></strong>100% Pure Veg &amp; Jain Options
+        <span class="sep">◆</span>
+        Safal Pegasus, Prahlad Nagar • Open <strong>11:30 AM – 9:00 PM</strong>
+      </div>
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="index.html" class="brand" aria-label="${escapeHtml(CAFE_CONFIG.name)} Home">
+            <span class="brand-crest" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="40" height="40" rx="10" fill="#1C1510"/>
+                <rect x="5.5" y="5.5" width="33" height="33" rx="7" stroke="#D99324" stroke-width="1.2"/>
+                <path d="M12 28C12 20.5 16.5 15 22 15C27.5 15 32 20.5 32 28" stroke="#FBF6EE" stroke-width="1.5"/>
+                <path d="M18 28C18 23.5 19.8 20.5 22 20.5C24.2 20.5 26 23.5 26 28" fill="#C8431F"/>
+                <circle cx="22" cy="11.5" r="2" fill="#D99324"/>
+                <line x1="10" y1="28.5" x2="34" y2="28.5" stroke="#D99324" stroke-width="1.4"/>
+                <text x="22" y="35.5" text-anchor="middle" fill="#FBF6EE" font-family="sans-serif" font-size="6.2" font-weight="800" letter-spacing="1.2">BOMBAY</text>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Taste Of Mumbai</span>
+              <span class="brand-sub">Bombay Street Cafe</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            ${desktopNavHtml}
+          </nav>
+
+          <div class="header-actions">
+            <span class="pure-veg-pill" title="100% Pure Vegetarian">
+              <span class="veg-symbol" aria-hidden="true"><span></span></span>Pure Veg
+            </span>
+            <button class="icon-btn" id="openQrBtn" type="button" aria-label="Open Digital QR Menu" title="Digital QR Menu">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+            </button>
+            <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Open order bag">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Bag</span>
+              <span class="cart-count" id="headerCartCount">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  const footerMount = document.getElementById("siteFooterMount");
+  if (footerMount) {
+    footerMount.innerHTML = `
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-inner">
+            <div>
+              <h3>Taste Of Mumbai</h3>
+              <small>Bombay Street Cafe • Safal Pegasus, Prahlad Nagar, Ahmedabad</small>
+            </div>
+            <div class="footer-links">
+              ${NAV_ITEMS.map((i) => `<a href="${i.href}">${i.label}</a>`).join("")}
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© ${new Date().getFullYear()} Taste Of Mumbai — Bombay Street Cafe</span>
+            <a href="tel:+917940307799">Call +91 79 4030 7799</a>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `
+      <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        ${mobileNavHtml}
+      </nav>
+
+      <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+        <div>
+          <strong id="mobileBarCount">0 items</strong>
+          <span id="mobileBarTotal">₹0</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="mobileBarOpenBtn" type="button">View Bag →</button>
+      </div>
+
+      <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+      <aside class="cart-drawer" id="cartDrawer" aria-label="Order Bag" aria-hidden="true">
+        <div class="drawer-head">
+          <div>
+            <h3>Your Order Bag</h3>
+            <span class="drawer-sub">100% Pure Veg • Saved Across Pages</span>
+          </div>
+          <button class="icon-close" id="closeCartBtn" type="button" aria-label="Close bag">✕</button>
+        </div>
+        <div class="drawer-body">
+          <div class="mode-switch" role="group" aria-label="Order mode">
+            <button class="mode-btn active" data-mode="Takeaway" type="button">Takeaway</button>
+            <button class="mode-btn" data-mode="Dine-In" type="button">Dine-In (QR)</button>
+            <button class="mode-btn" data-mode="Delivery" type="button">Delivery</button>
+          </div>
+
+          <div class="cart-empty" id="cartEmpty">
+            <span class="empty-emoji" aria-hidden="true">🍛</span>
+            <strong>Your plate is empty!</strong>
+            <p>Explore our menu to add hot Pav Bhaji, Vada Pav, or Jini Dosa.</p>
+            <a href="menu.html" class="btn btn-secondary btn-sm">Open Full Menu</a>
+          </div>
+
+          <ul class="cart-items" id="cartItemsList"></ul>
+
+          <div class="cart-checkout-form" id="cartCheckoutSection" hidden>
+            <label class="jain-order-check">
+              <input type="checkbox" id="wholeOrderJain" />
+              <span><strong>Make entire order Jain</strong> (where available)</span>
+            </label>
+            <div class="summary-box">
+              <div class="summary-line"><span>Subtotal</span><span class="mono" id="cartSubtotal">₹0</span></div>
+              <div class="summary-line savings"><span>Est. direct savings (~15%)</span><span class="mono" id="cartSavings">−₹0</span></div>
+              <div class="summary-line total"><strong>Estimated Total</strong><strong class="mono" id="cartTotal">₹0</strong></div>
+            </div>
+            <div class="checkout-fields">
+              <input type="text" id="custName" placeholder="Your name *" required />
+              <input type="tel" id="custPhone" placeholder="Mobile number *" required />
+              <input type="text" id="custLocation" placeholder="Pickup time / Table no. / Delivery address" />
+              <textarea id="custNotes" rows="2" placeholder="Spice level, extra pav, chutney notes..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-foot" id="cartFooter" hidden>
+          <button class="btn btn-whatsapp btn-full" id="placeOrderBtn" type="button">Create WhatsApp Order Ticket →</button>
+          <button class="btn-link-clear" id="clearCartBtn" type="button">Clear bag</button>
+        </div>
+      </aside>
+
+      <div class="modal-backdrop" id="ticketModal" hidden role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+        <div class="modal-card">
+          <div class="modal-head">
+            <h3 id="ticketTitle">Order Ticket Ready</h3>
+            <button class="icon-close" id="closeTicketBtn" type="button" aria-label="Close modal">✕</button>
+          </div>
+          <p class="modal-desc">Copy this formatted ticket or launch WhatsApp. Replace the demo number in <code>app.js</code> with the cafe's WhatsApp Business mobile number when live.</p>
+          <pre class="ticket-preview" id="ticketPreview"></pre>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="copyTicketBtn" type="button">Copy Ticket</button>
+            <a class="btn btn-whatsapp" id="waLaunchLink" href="#" target="_blank" rel="noopener">Open WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <div class="modal-card qr-card">
+          <div class="modal-head">
+            <h3 id="qrTitle">Digital Table QR Menu</h3>
+            <button class="icon-close" id="closeQrBtn" type="button" aria-label="Close QR modal">✕</button>
+          </div>
+          <p class="modal-desc">Scan from any table to open the live Pure Veg &amp; Jain menu page.</p>
+          <div class="qr-box">
+            <img id="qrImage" src="" alt="QR code to open Taste Of Mumbai digital menu" width="200" height="200" />
+            <span class="qr-brand-label">TASTE OF MUMBAI • PURE VEG</span>
+          </div>
+          <p class="qr-url mono" id="qrUrlText"></p>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="printQrBtn" type="button">Print Table Tent</button>
+            <button class="btn btn-primary" id="doneQrBtn" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    `
+  );
+}
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const toastEl = document.getElementById("toast");
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+// Render Featured Preview (Home Page)
+function renderFeaturedPreview() {
+  const container = document.getElementById("featuredPreviewGrid");
+  if (!container) return;
+  const picks = ["pb-khada", "vp-mithibai", "ds-jini"]
+    .map((id) => MENU_ITEMS.find((m) => m.id === id))
+    .filter(Boolean);
+
+  container.innerHTML = picks.map((item) => {
+    const qty = state.cart[item.id] || 0;
+    const action = qty > 0
+      ? `<div class="qty-stepper"><button type="button" data-dec="${item.id}">−</button><span>${qty}</span><button type="button" data-inc="${item.id}">+</button></div>`
+      : `<button type="button" class="add-btn" data-add="${item.id}">+ Add</button>`;
+
+    return `
+      <article class="feat-card">
+        <div class="feat-img-wrap">
+          <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" />
+        </div>
+        <div class="feat-body">
+          <div>
+            <div class="dish-meta-row">
+              <span class="veg-symbol" aria-hidden="true"><span></span></span>
+              ${item.jain ? `<span class="jain-badge">Jain Opt.</span>` : ""}
+              <span class="spice-badge">${escapeHtml(item.spice)}</span>
+            </div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.desc)}</p>
+          </div>
+          <div class="dish-foot">
+            <span class="dish-price">₹${item.price}</span>
+            ${action}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+// Menu Page Renderers
 function renderCategories() {
-  categoryTabsEl.innerHTML = CATEGORIES.map((cat) => {
+  const el = document.getElementById("categoryTabs");
+  if (!el) return;
+  el.innerHTML = CATEGORIES.map((cat) => {
     const active = cat === state.activeCategory ? "active" : "";
     return `<button class="cat-tab ${active}" role="tab" aria-selected="${cat === state.activeCategory}" data-cat="${escapeHtml(cat)}" type="button">${escapeHtml(cat)}</button>`;
   }).join("");
 }
 
-// Filter Menu Items
 function getFilteredMenu() {
   const q = state.search.trim().toLowerCase();
   return MENU_ITEMS.filter((item) => {
@@ -453,13 +674,16 @@ function getFilteredMenu() {
   });
 }
 
-// Render Menu Cards
 function renderMenu() {
+  const grid = document.getElementById("menuGrid");
+  const countEl = document.getElementById("menuResultCount");
+  if (!grid || !countEl) return;
+
   const items = getFilteredMenu();
-  menuResultCountEl.textContent = `Showing ${items.length} of ${MENU_ITEMS.length} dishes${state.jainOnly ? " • Jain-Friendly" : ""}${state.bestsellersOnly ? " • Bestsellers" : ""}`;
+  countEl.textContent = `Showing ${items.length} of ${MENU_ITEMS.length} dishes${state.jainOnly ? " • Jain-Friendly" : ""}${state.bestsellersOnly ? " • Bestsellers" : ""}`;
 
   if (!items.length) {
-    menuGridEl.innerHTML = `
+    grid.innerHTML = `
       <div class="menu-empty">
         <strong>No dishes match your filter.</strong>
         <p>Try clearing the search box or switching back to "All" categories.</p>
@@ -468,7 +692,7 @@ function renderMenu() {
     return;
   }
 
-  menuGridEl.innerHTML = items.map((item) => {
+  grid.innerHTML = items.map((item) => {
     const qty = state.cart[item.id] || 0;
     const actionHtml = qty > 0
       ? `<div class="qty-stepper" aria-label="Quantity for ${escapeHtml(item.name)}">
@@ -504,9 +728,11 @@ function renderMenu() {
   }).join("");
 }
 
-// Render Value Combos
+// Combos Page Renderer
 function renderCombos() {
-  combosGridEl.innerHTML = COMBOS.map((combo) => `
+  const el = document.getElementById("combosGrid");
+  if (!el) return;
+  el.innerHTML = COMBOS.map((combo) => `
     <article class="combo-card ${combo.featured ? "featured" : ""}">
       <div>
         <span class="combo-pill">${escapeHtml(combo.badge)}</span>
@@ -518,15 +744,13 @@ function renderCombos() {
           <strong>₹${combo.price}</strong>
           <del>₹${combo.mrp}</del>
         </div>
-        <button class="btn ${combo.featured ? "btn-primary" : "btn-secondary"} btn-sm" type="button" data-add="${combo.id}">
-          + Add Combo
-        </button>
+        <button class="btn ${combo.featured ? "btn-primary" : "btn-secondary"} btn-sm" type="button" data-add="${combo.id}">+ Add Combo</button>
       </div>
     </article>
   `).join("");
 }
 
-// Cart Totals
+// Cart Logic
 function getCartEntries() {
   return Object.entries(state.cart)
     .filter(([, qty]) => qty > 0)
@@ -537,29 +761,32 @@ function getCartEntries() {
     .filter(Boolean);
 }
 
-// Update Cart UI Everywhere
 function renderCart() {
   const entries = getCartEntries();
   const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
   const subtotal = entries.reduce((sum, e) => sum + e.lineTotal, 0);
   const savings = Math.round(subtotal * 0.15);
 
-  headerCartCountEl.textContent = String(totalQty);
+  const badge = document.getElementById("headerCartCount");
+  if (badge) badge.textContent = String(totalQty);
 
-  if (totalQty > 0) {
-    mobileCartBarEl.hidden = false;
-    mobileBarCountEl.textContent = `${totalQty} item${totalQty > 1 ? "s" : ""}`;
-    mobileBarTotalEl.textContent = `₹${subtotal}`;
-  } else {
-    mobileCartBarEl.hidden = true;
+  const mobileBar = document.getElementById("mobileCartBar");
+  if (mobileBar) {
+    if (totalQty > 0) {
+      mobileBar.hidden = false;
+      document.getElementById("mobileBarCount").textContent = `${totalQty} item${totalQty > 1 ? "s" : ""}`;
+      document.getElementById("mobileBarTotal").textContent = `₹${subtotal}`;
+    } else {
+      mobileBar.hidden = true;
+    }
   }
 
   const isEmpty = entries.length === 0;
-  cartEmptyEl.hidden = !isEmpty;
-  cartCheckoutSectionEl.hidden = isEmpty;
-  cartFooterEl.hidden = isEmpty;
+  document.getElementById("cartEmpty").hidden = !isEmpty;
+  document.getElementById("cartCheckoutSection").hidden = isEmpty;
+  document.getElementById("cartFooter").hidden = isEmpty;
 
-  cartItemsListEl.innerHTML = entries.map((e) => `
+  document.getElementById("cartItemsList").innerHTML = entries.map((e) => `
     <li class="cart-item">
       <div>
         <strong>${escapeHtml(e.name)}</strong>
@@ -573,65 +800,58 @@ function renderCart() {
     </li>
   `).join("");
 
-  cartSubtotalEl.textContent = `₹${subtotal}`;
-  cartSavingsEl.textContent = `−₹${savings}`;
-  cartTotalEl.textContent = `₹${subtotal}`;
+  document.getElementById("cartSubtotal").textContent = `₹${subtotal}`;
+  document.getElementById("cartSavings").textContent = `−₹${savings}`;
+  document.getElementById("cartTotal").textContent = `₹${subtotal}`;
 }
 
 function updateQty(id, delta) {
   const next = Math.max(0, (state.cart[id] || 0) + delta);
-  if (next === 0) {
-    delete state.cart[id];
-  } else {
-    state.cart[id] = next;
-  }
+  if (next === 0) delete state.cart[id];
+  else state.cart[id] = next;
   saveCart();
+  renderFeaturedPreview();
   renderMenu();
   renderCart();
 }
 
 function openCart() {
-  cartBackdropEl.hidden = false;
-  cartDrawerEl.classList.add("open");
-  cartDrawerEl.setAttribute("aria-hidden", "false");
+  document.getElementById("cartBackdrop").hidden = false;
+  const drawer = document.getElementById("cartDrawer");
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
 
 function closeCart() {
-  cartBackdropEl.hidden = true;
-  cartDrawerEl.classList.remove("open");
-  cartDrawerEl.setAttribute("aria-hidden", "true");
+  document.getElementById("cartBackdrop").hidden = true;
+  const drawer = document.getElementById("cartDrawer");
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
 function openTicketModal(text) {
-  ticketPreviewEl.textContent = text;
-  const encoded = encodeURIComponent(text);
-  waLaunchLinkEl.href = `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encoded}`;
-  ticketModalEl.hidden = false;
+  document.getElementById("ticketPreview").textContent = text;
+  document.getElementById("waLaunchLink").href = `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  document.getElementById("ticketModal").hidden = false;
 }
 
 function closeTicketModal() {
-  ticketModalEl.hidden = true;
+  document.getElementById("ticketModal").hidden = true;
 }
-
-// QR Modal
-const qrModalEl = document.getElementById("qrModal");
-const qrImageEl = document.getElementById("qrImage");
-const qrUrlTextEl = document.getElementById("qrUrlText");
 
 function openQrModal() {
   const url = CAFE_CONFIG.liveMenuUrl;
-  qrUrlTextEl.textContent = url;
-  qrImageEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=1c1510&bgcolor=ffffff&data=${encodeURIComponent(url)}`;
-  qrModalEl.hidden = false;
+  document.getElementById("qrUrlText").textContent = url;
+  document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=1c1510&bgcolor=ffffff&data=${encodeURIComponent(url)}`;
+  document.getElementById("qrModal").hidden = false;
 }
 
 function closeQrModal() {
-  qrModalEl.hidden = true;
+  document.getElementById("qrModal").hidden = true;
 }
 
-// Build Order Ticket Text
 function buildOrderTicket() {
   const entries = getCartEntries();
   if (!entries.length) return null;
@@ -641,9 +861,7 @@ function buildOrderTicket() {
   const location = document.getElementById("custLocation").value.trim() || "—";
   const notes = document.getElementById("custNotes").value.trim();
   const makeJain = document.getElementById("wholeOrderJain").checked;
-
   const subtotal = entries.reduce((sum, e) => sum + e.lineTotal, 0);
-  const lines = entries.map((e) => `• ${e.qty} × ${e.name} — ₹${e.lineTotal}`);
 
   return [
     `NEW DIRECT ORDER — ${CAFE_CONFIG.name}`,
@@ -653,7 +871,7 @@ function buildOrderTicket() {
     makeJain ? "Preference: JAIN PREPARATION REQUESTED" : "Preference: Regular Pure Veg",
     "",
     "Items:",
-    ...lines,
+    ...entries.map((e) => `• ${e.qty} × ${e.name} — ₹${e.lineTotal}`),
     "",
     `Estimated Total: ₹${subtotal}`,
     notes ? `Kitchen Notes: ${notes}` : null,
@@ -662,191 +880,188 @@ function buildOrderTicket() {
   ].filter((line) => line !== null).join("\n");
 }
 
-// Event Delegation for Menu, Combos, and Cart Buttons
-document.addEventListener("click", (e) => {
-  const addBtn = e.target.closest("[data-add]");
-  if (addBtn) {
-    const id = addBtn.dataset.add;
-    const item = findCatalogItem(id);
-    if (!item) return;
-    updateQty(id, 1);
-    showToast(`Added ${item.name} to bag`);
-    return;
-  }
+function wireEvents() {
+  // Delegated clicks for add / qty / category / mode
+  document.addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-add]");
+    if (addBtn) {
+      const item = findCatalogItem(addBtn.dataset.add);
+      if (!item) return;
+      updateQty(item.id, 1);
+      showToast(`Added ${item.name} to bag`);
+      return;
+    }
 
-  const incBtn = e.target.closest("[data-inc]");
-  if (incBtn) {
-    updateQty(incBtn.dataset.inc, 1);
-    return;
-  }
+    const incBtn = e.target.closest("[data-inc]");
+    if (incBtn) {
+      updateQty(incBtn.dataset.inc, 1);
+      return;
+    }
 
-  const decBtn = e.target.closest("[data-dec]");
-  if (decBtn) {
-    updateQty(decBtn.dataset.dec, -1);
-    return;
-  }
+    const decBtn = e.target.closest("[data-dec]");
+    if (decBtn) {
+      updateQty(decBtn.dataset.dec, -1);
+      return;
+    }
 
-  const catBtn = e.target.closest("[data-cat]");
-  if (catBtn) {
-    state.activeCategory = catBtn.dataset.cat;
-    renderCategories();
-    renderMenu();
-    return;
-  }
+    const catBtn = e.target.closest("[data-cat]");
+    if (catBtn) {
+      state.activeCategory = catBtn.dataset.cat;
+      renderCategories();
+      renderMenu();
+      return;
+    }
 
-  const modeBtn = e.target.closest("[data-mode]");
-  if (modeBtn) {
-    state.orderMode = modeBtn.dataset.mode;
-    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === modeBtn));
-    const locInput = document.getElementById("custLocation");
-    if (state.orderMode === "Dine-In") locInput.placeholder = "Table number (e.g. Table 4)";
-    else if (state.orderMode === "Delivery") locInput.placeholder = "Full Prahlad Nagar / Satellite address";
-    else locInput.placeholder = "Preferred pickup time (e.g. 7:15 PM)";
-  }
-});
-
-// Controls
-menuSearchEl.addEventListener("input", (e) => {
-  state.search = e.target.value;
-  renderMenu();
-});
-
-jainFilterBtn.addEventListener("click", () => {
-  state.jainOnly = !state.jainOnly;
-  jainFilterBtn.classList.toggle("active", state.jainOnly);
-  jainFilterBtn.setAttribute("aria-pressed", String(state.jainOnly));
-  renderMenu();
-});
-
-bestsellerFilterBtn.addEventListener("click", () => {
-  state.bestsellersOnly = !state.bestsellersOnly;
-  bestsellerFilterBtn.classList.toggle("active", state.bestsellersOnly);
-  bestsellerFilterBtn.setAttribute("aria-pressed", String(state.bestsellersOnly));
-  renderMenu();
-});
-
-// Hero Quick Combo
-document.getElementById("heroQuickComboBtn").addEventListener("click", () => {
-  updateQty(HERO_QUICK_COMBO.id, 1);
-  showToast("Added Pav Bhaji + Vada Pav Combo!");
-  openCart();
-});
-
-// Cart Open/Close
-document.getElementById("openCartBtn").addEventListener("click", openCart);
-document.getElementById("mobileBarOpenBtn").addEventListener("click", openCart);
-document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-cartBackdropEl.addEventListener("click", closeCart);
-document.getElementById("browseFromCartBtn").addEventListener("click", () => {
-  closeCart();
-  document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("clearCartBtn").addEventListener("click", () => {
-  state.cart = {};
-  saveCart();
-  renderMenu();
-  renderCart();
-  showToast("Bag cleared");
-});
-
-// Checkout Ticket
-document.getElementById("placeOrderBtn").addEventListener("click", () => {
-  const nameInput = document.getElementById("custName");
-  const phoneInput = document.getElementById("custPhone");
-  if (!nameInput.value.trim() || !phoneInput.value.trim()) {
-    showToast("Please enter your name and mobile number");
-    if (!nameInput.value.trim()) nameInput.focus();
-    else phoneInput.focus();
-    return;
-  }
-  const ticket = buildOrderTicket();
-  if (!ticket) return;
-  closeCart();
-  openTicketModal(ticket);
-});
-
-// Booking Form
-document.getElementById("bookingForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("bookName").value.trim();
-  const phone = document.getElementById("bookPhone").value.trim();
-  const guests = document.getElementById("bookGuests").value;
-  const time = document.getElementById("bookTime").value.trim() || "Flexible";
-  const notes = document.getElementById("bookNotes").value.trim() || "None";
-
-  if (!name || !phone) {
-    showToast("Please fill in your name and mobile number");
-    return;
-  }
-
-  const msg = [
-    `TABLE / BULK ENQUIRY — ${CAFE_CONFIG.name}`,
-    `Name: ${name}`,
-    `Mobile: ${phone}`,
-    `Group Size: ${guests}`,
-    `Preferred Time: ${time}`,
-    `Food Notes: ${notes}`,
-    `Location: ${CAFE_CONFIG.address}`,
-  ].join("\n");
-
-  openTicketModal(msg);
-  e.target.reset();
-});
-
-// Modal Controls
-document.getElementById("closeTicketBtn").addEventListener("click", closeTicketModal);
-ticketModalEl.addEventListener("click", (e) => {
-  if (e.target === ticketModalEl) closeTicketModal();
-});
-
-document.getElementById("copyTicketBtn").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(ticketPreviewEl.textContent);
-    showToast("Ticket copied to clipboard!");
-  } catch {
-    showToast("Select and copy the ticket manually");
-  }
-});
-
-document.getElementById("openQrBtn").addEventListener("click", openQrModal);
-document.getElementById("mobileQrBtn").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.remove("open");
-  openQrModal();
-});
-document.getElementById("closeQrBtn").addEventListener("click", closeQrModal);
-document.getElementById("doneQrBtn").addEventListener("click", closeQrModal);
-document.getElementById("printQrBtn").addEventListener("click", () => window.print());
-qrModalEl.addEventListener("click", (e) => {
-  if (e.target === qrModalEl) closeQrModal();
-});
-
-// Mobile Navigation Toggle
-const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-const navLinksEl = document.getElementById("navLinks");
-mobileMenuBtn.addEventListener("click", () => {
-  const open = navLinksEl.classList.toggle("open");
-  mobileMenuBtn.setAttribute("aria-expanded", String(open));
-});
-navLinksEl.querySelectorAll("a").forEach((a) => {
-  a.addEventListener("click", () => {
-    navLinksEl.classList.remove("open");
-    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    const modeBtn = e.target.closest("[data-mode]");
+    if (modeBtn) {
+      state.orderMode = modeBtn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === modeBtn));
+      const locInput = document.getElementById("custLocation");
+      if (state.orderMode === "Dine-In") locInput.placeholder = "Table number (e.g. Table 4)";
+      else if (state.orderMode === "Delivery") locInput.placeholder = "Full Prahlad Nagar / Satellite address";
+      else locInput.placeholder = "Preferred pickup time (e.g. 7:15 PM)";
+    }
   });
-});
 
-// Escape key closes overlays
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeCart();
-    closeTicketModal();
-    closeQrModal();
+  // Optional Hero quick combo
+  const heroComboBtn = document.getElementById("heroQuickComboBtn");
+  if (heroComboBtn) {
+    heroComboBtn.addEventListener("click", () => {
+      updateQty(HERO_QUICK_COMBO.id, 1);
+      showToast("Added Pav Bhaji + Vada Pav Combo!");
+      openCart();
+    });
   }
-});
+
+  // Optional Menu filters
+  const menuSearchEl = document.getElementById("menuSearch");
+  if (menuSearchEl) {
+    menuSearchEl.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderMenu();
+    });
+  }
+
+  const jainBtn = document.getElementById("jainFilterBtn");
+  if (jainBtn) {
+    jainBtn.addEventListener("click", () => {
+      state.jainOnly = !state.jainOnly;
+      jainBtn.classList.toggle("active", state.jainOnly);
+      jainBtn.setAttribute("aria-pressed", String(state.jainOnly));
+      renderMenu();
+    });
+  }
+
+  const bestBtn = document.getElementById("bestsellerFilterBtn");
+  if (bestBtn) {
+    bestBtn.addEventListener("click", () => {
+      state.bestsellersOnly = !state.bestsellersOnly;
+      bestBtn.classList.toggle("active", state.bestsellersOnly);
+      bestBtn.setAttribute("aria-pressed", String(state.bestsellersOnly));
+      renderMenu();
+    });
+  }
+
+  // Cart & modals
+  document.getElementById("openCartBtn")?.addEventListener("click", openCart);
+  document.getElementById("mobileBarOpenBtn")?.addEventListener("click", openCart);
+  document.getElementById("closeCartBtn")?.addEventListener("click", closeCart);
+  document.getElementById("cartBackdrop")?.addEventListener("click", closeCart);
+
+  document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+    state.cart = {};
+    saveCart();
+    renderFeaturedPreview();
+    renderMenu();
+    renderCart();
+    showToast("Bag cleared");
+  });
+
+  document.getElementById("placeOrderBtn")?.addEventListener("click", () => {
+    const nameInput = document.getElementById("custName");
+    const phoneInput = document.getElementById("custPhone");
+    if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+      showToast("Please enter your name and mobile number");
+      (!nameInput.value.trim() ? nameInput : phoneInput).focus();
+      return;
+    }
+    const ticket = buildOrderTicket();
+    if (!ticket) return;
+    closeCart();
+    openTicketModal(ticket);
+  });
+
+  // Visit page booking form
+  const bookingForm = document.getElementById("bookingForm");
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bookName").value.trim();
+      const phone = document.getElementById("bookPhone").value.trim();
+      const guests = document.getElementById("bookGuests").value;
+      const time = document.getElementById("bookTime").value.trim() || "Flexible";
+      const notes = document.getElementById("bookNotes").value.trim() || "None";
+
+      if (!name || !phone) {
+        showToast("Please fill in your name and mobile number");
+        return;
+      }
+
+      const msg = [
+        `TABLE / BULK ENQUIRY — ${CAFE_CONFIG.name}`,
+        `Name: ${name}`,
+        `Mobile: ${phone}`,
+        `Group Size: ${guests}`,
+        `Preferred Time: ${time}`,
+        `Food Notes: ${notes}`,
+        `Location: ${CAFE_CONFIG.address}`,
+      ].join("\n");
+
+      openTicketModal(msg);
+      e.target.reset();
+    });
+  }
+
+  // Inline QR button on Visit page
+  document.getElementById("visitQrBtn")?.addEventListener("click", openQrModal);
+
+  // Ticket modal
+  document.getElementById("closeTicketBtn")?.addEventListener("click", closeTicketModal);
+  document.getElementById("ticketModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "ticketModal") closeTicketModal();
+  });
+  document.getElementById("copyTicketBtn")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("ticketPreview").textContent);
+      showToast("Ticket copied to clipboard!");
+    } catch {
+      showToast("Select and copy the ticket manually");
+    }
+  });
+
+  // QR modal
+  document.getElementById("openQrBtn")?.addEventListener("click", openQrModal);
+  document.getElementById("closeQrBtn")?.addEventListener("click", closeQrModal);
+  document.getElementById("doneQrBtn")?.addEventListener("click", closeQrModal);
+  document.getElementById("printQrBtn")?.addEventListener("click", () => window.print());
+  document.getElementById("qrModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "qrModal") closeQrModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeCart();
+      closeTicketModal();
+      closeQrModal();
+    }
+  });
+}
 
 // Boot
-document.getElementById("year").textContent = new Date().getFullYear();
+mountSharedShell();
+renderFeaturedPreview();
 renderCategories();
 renderMenu();
 renderCombos();
 renderCart();
+wireEvents();
